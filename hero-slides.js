@@ -1,9 +1,9 @@
 (() => {
   const at=id=>document.getElementById(id);
   const fallbacks=[
-    {src:'assets/ice-snow-news-cover.png',title:'冰雪嘉年华',link:'news-ice-snow.html',alt:'龙凤新天地购物广场邀您共赏冰雪嘉年华'},
+    {src:'assets/ice-snow-news-cover.webp',title:'冰雪嘉年华',link:'news-ice-snow.html',alt:'龙凤新天地购物广场邀您共赏冰雪嘉年华'},
     {src:'assets/exterior-night.webp',title:'外立面夜景效果图',alt:'有蓝金灯光的商业建筑外立面夜景效果图'},
-    {src:'assets/qiqi-winter-play.webp',title:'其其利亚冬日插画 · 占位图',alt:'其其利亚在雪地里和雪人玩耍'}
+    {src:'assets/qiqi-winter-play.webp',title:'其其利亚冬日插画',alt:'其其利亚在雪地里和雪人玩耍'}
   ];
   const endpoint='/api/hero-slides';
   const api=async(url=endpoint,options)=>{
@@ -32,7 +32,7 @@
       const url=item.src;
       photo.dataset.target=url;
       const apply=(entry,src)=>{
-        photo.closest('.night-picture').classList.toggle('show-full-poster',src==='assets/ice-snow-news-cover.png');
+        photo.closest('.night-picture').classList.toggle('show-full-poster',src==='assets/ice-snow-news-cover.webp');
         photo.src=src;
         photo.alt=entry.alt||entry.title;
         caption.setAttribute('aria-live',announce?'polite':'off');

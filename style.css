@@ -173,8 +173,6 @@
 .home-refresh .cover-curve{position:absolute;z-index:1;pointer-events:none;width:clamp(300px,39vw,590px);right:-3%;bottom:-4%;opacity:.36;stroke:#f3bd73;stroke-width:2.2;max-height:76%}
 .home-refresh .cover-curve path+path{stroke:#ffd993;stroke-width:1;opacity:.62}
 .home-refresh .home-mix{background:linear-gradient(135deg,#fff8e8,#fffdf8 80%);color:#3b251a}
-.home-refresh .lounge-eyebrow{display:flex;align-items:center;flex-wrap:wrap;gap:.7em;color:#7e462e}
-.home-refresh .lounge-eyebrow span{font-size:.83em;letter-spacing:.15em}
 .home-refresh .home-mix h2{font-family:inherit;font-weight:780;letter-spacing:-.05em;line-height:1.12}
 .home-refresh .home-mix h2 span+span{color:#8c4c2d}
 :is(.home-refresh,.page-leasing) .mix-matrix{grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
@@ -250,7 +248,8 @@
 @media(max-width:800px){.page-leasing .leasing-layout{grid-template-columns:minmax(0,1fr)}}
 
 /* Two adjacent homepage features, matching headers and independent links. */
-.home-refresh .home-showcase{background:#fffbf2}
+.home-refresh .home-showcase{background:#fffbf2;padding-bottom:clamp(22px,3vw,40px)}
+.home-refresh .home-showcase + .home-mix{padding-top:clamp(24px,3.6vw,44px)}
 .home-showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.1vw,28px);align-items:stretch}
 .home-refresh .showcase-panel{min-width:0;padding:clamp(20px,3vw,37px);border-radius:clamp(22px,3vw,36px);background:#fff1d5;border:1px solid #ead2aa;display:flex;flex-direction:column}
 .home-refresh .showcase-panel.home-film{background:#f8e0cd;border-color:#edd1bc}
@@ -431,3 +430,19 @@
 .news-preview-image{border-radius:12px}
 .news-card-copy{display:grid;align-content:center;gap:.45rem;min-width:0}
 @media(max-width:650px){.news-index .news-link.with-cover{grid-template-columns:minmax(0,1fr)}}
+
+/* Video copy can be longer than the placeholder label. */
+.studio-forms textarea{width:100%;min-width:0;padding:11px 8px;border:1px solid #ad8b6e;border-radius:3px;font:inherit;color:var(--ink);background:#fffdf7;resize:vertical}
+.home-film-preview span{right:15px;overflow-wrap:anywhere}
+#home-film-note{margin:.65rem 0 0}
+#home-film-note,#film-title,#film-note{overflow-wrap:anywhere}
+
+.home-film-preview img[hidden]{display:none}
+
+/* Hours are tucked beside the hero copy, not inside the promotional image. */
+.home-refresh .cover-light .mall-hours{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.44rem .52rem;max-width:100%;margin:.6rem 0 0;padding:.43rem .68rem;border:1px solid #e1c29f;border-radius:999px;background:#fff8e9d9;color:#5c3827;font-size:.875rem;line-height:1.35}
+.mall-hours svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mall-hours strong{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.home-refresh .cover-light .mall-hours{margin:.7rem 0 clamp(1.2rem,2vw,1.65rem);padding:.47rem .76rem;font-size:clamp(.95rem,1.4vw,1.125rem)}
+.home-refresh .cover-light .mall-hours strong{font-size:clamp(1.17rem,1.8vw,1.5rem);line-height:1.2}
+.home-refresh .cover-light .mall-hours svg{width:20px;height:20px}

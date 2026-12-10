@@ -1,7 +1,7 @@
 (() => {
   // Same list for the homepage, news page and offline snapshot.
   // Add approved items here in display order: { title, href, category, type, date, summary }.
-  const entries = [{title:'落地呼伦贝尔怎么玩？海拉尔冬日一日游攻略，吃喝玩乐购一站解锁',href:'news-ice-snow.html',category:'旅行攻略',type:'guide',cover:'assets/ice-snow-news-cover.png',summary:'一张票根，解锁双份快乐'}];
+  const entries = [{title:'落地呼伦贝尔怎么玩？海拉尔冬日一日游攻略，吃喝玩乐购一站解锁',href:'news-ice-snow.html',category:'旅行攻略',type:'guide',cover:'assets/ice-snow-news-cover.webp',summary:'一张票根，解锁双份快乐'}];
   const host = document.querySelector('[data-news-list]');
   if (!host) return;
   const getLink = (href) => {
