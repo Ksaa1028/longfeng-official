@@ -118,6 +118,7 @@
 /* Larger signs and proportion-preserving brand marks. */
 .brand-card.with-logo{min-height:136px}
 .brand-card img{width:min(100%,190px);height:clamp(64px,30cqi,82px);object-fit:contain}
+.brand-card img.brand-logo-chuan-tian-jiao{width:min(100%,185px);height:clamp(82px,55cqi,104px);object-fit:cover;object-position:center 45%}
 .catalog-services .service-tile{gap:.48rem;padding:1rem .5rem}
 .catalog-services .service-icon-shell{width:62px;height:62px;border-radius:15px;border:1px solid #ead3ae;background:linear-gradient(152deg,#fff8e7,#f5dfbb);color:#533623;box-shadow:0 3px 9px #54371e14}
 .catalog-services .service-icon{width:40px;height:40px}
