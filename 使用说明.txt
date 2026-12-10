@@ -4,6 +4,6 @@
 
 1. 打开 index.html 可在本地预览；页面中的地图、微信公众号及其他外链需要联网。
 2. 品牌目录可按品类和楼层浏览。品牌、楼层及营业信息请以上线前确认结果和现场情况为准。
-3. 影像展厅继续播放 assets/motion-preview.mp4（仓库原版）；v89 包内的压缩样片另存为 assets/motion-preview-v89.mp4，当前页面未引用。
+3. 灵魂之旅继续播放 assets/motion-preview.mp4（仓库原版）；v89 包内的压缩样片另存为 assets/motion-preview-v89.mp4，当前页面未引用。
 4. 招商手册位于 assets/leasing-guide.pdf，可在招商合作页浏览或下载。
 5. 首页轮播脚本保留 /api/hero-slides 接口；在线上传功能取决于部署环境是否提供对应服务。此仓库本身不包含后台或部署凭据。
