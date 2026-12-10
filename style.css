@@ -444,5 +444,17 @@
 .mall-hours svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .mall-hours strong{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
 .home-refresh .cover-light .mall-hours{margin:.7rem 0 clamp(1.2rem,2vw,1.65rem);padding:.47rem .76rem;font-size:clamp(.95rem,1.4vw,1.125rem)}
+
+/* Film categories can be extended with more sections as the gallery grows. */
+.page-media .film-category+.film-category{margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2.5rem,5vw,4rem);border-top:1px solid #e5cfb9}
+.page-media .film-category .flex-head{margin-bottom:clamp(1.25rem,2.5vw,2rem)}
+.page-media .film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)}
+.page-media .film-card{min-width:0;margin:0;overflow:hidden;border:1px solid #e6d2bd;border-radius:24px;background:#fffaf3}
+.page-media .film-card video{display:block;width:100%;aspect-ratio:16/9;background:#261814;object-fit:contain}
+.page-media .film-card video:focus-visible{outline:3px solid #bf6a2d;outline-offset:-3px}
+.page-media .film-card figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.35rem 1rem;padding:1rem 1.2rem}
+.page-media .film-card h3{margin:0;font-size:clamp(1rem,1.8vw,1.25rem);line-height:1.4;color:#3d271d}
+.page-media .film-card figcaption a{font-size:.875rem;font-weight:650;color:#735037;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:720px){.page-media .film-grid{grid-template-columns:minmax(0,1fr)}}
 .home-refresh .cover-light .mall-hours strong{font-size:clamp(1.17rem,1.8vw,1.5rem);line-height:1.2}
 .home-refresh .cover-light .mall-hours svg{width:20px;height:20px}
