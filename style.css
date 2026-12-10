@@ -462,3 +462,8 @@
 @media(max-width:720px){.page-media .film-grid{grid-template-columns:minmax(0,1fr)}}
 .home-refresh .cover-light .mall-hours strong{font-size:clamp(1.17rem,1.8vw,1.5rem);line-height:1.2}
 .home-refresh .cover-light .mall-hours svg{width:20px;height:20px}
+
+.footer>.shell{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+.footer>.shell>span:last-child{justify-self:end}
+.footer-filing{margin:0;text-align:center;font-size:14px}
+@media(max-width:710px){.footer>.shell{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.footer>.shell>span:last-child{justify-self:center}}
