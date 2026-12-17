@@ -232,12 +232,21 @@
 .inner-refresh .contact-grid{border:0;background:transparent}
 .inner-refresh .contact-grid article{background:#6c4231;color:#fff4df}
 .inner-refresh .contact-grid p{color:#fff1d7}
+.page-contact .contact-leasing-hotline{display:flex;flex-direction:column;gap:.15rem;margin:.8rem 0 .6rem}
+.page-contact .contact-leasing-hotline span{color:#f2d1a8;font-size:.82rem;font-weight:750;letter-spacing:.08em}
+.page-contact .contact-leasing-hotline a{color:#fff9ef;font-size:clamp(1.25rem,1.9vw,1.65rem);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.025em;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .inner-refresh .section:not(.dark) .btn{border-radius:999px}
 .inner-refresh .btn:focus-visible,.inner-refresh .news-link:focus-visible,.home-refresh .lounge-actions .btn:focus-visible{outline:2px solid #a4572b;outline-offset:4px}
 @media(max-width:720px){.inner-refresh .inner-curve{right:-24%;opacity:.19}.inner-refresh .page-top .lead{max-width:34rem}.inner-refresh .panel,.inner-refresh .floorgrid article,.inner-refresh .contact-grid article{border-radius:18px}}
 
 .page-leasing .leasing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(22px,5vw,72px);align-items:start}
 .page-leasing .leasing-copy{padding-block:clamp(0px,1vw,14px)}
+.page-leasing .leasing-hotline{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;width:min(100%,29rem);margin:clamp(1.5rem,3vw,2.3rem) 0 1.15rem;padding:clamp(1.25rem,2.7vw,1.9rem);border:1px solid #76402b;border-radius:24px;background:linear-gradient(135deg,#6b3725,#4b291e);color:#fff9ee;box-shadow:0 15px 30px #5b2e2429}
+.page-leasing .leasing-hotline:hover{transform:translateY(-2px);box-shadow:0 19px 35px #5b2e2433}
+.page-leasing .leasing-hotline:focus-visible{outline:3px solid #b76336;outline-offset:4px}
+.page-leasing .leasing-hotline-label{color:#f6d6a4;font-size:1.05rem;font-weight:750;letter-spacing:.1em}
+.page-leasing .leasing-hotline strong{font-size:clamp(1.85rem,3.3vw,2.75rem);font-weight:800;line-height:1.18;letter-spacing:.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.page-leasing .leasing-hotline-hint{color:#f7dfcb;font-size:.9rem}
 .page-leasing .leasing-copy .manual-more{margin-bottom:0}
 .page-leasing .leasing-copy .manual-more a{color:#643b27}
 .page-leasing .leasing-manual{min-width:0;color:#483022;background:#fff9ed;border:1px solid #e7c79f}
