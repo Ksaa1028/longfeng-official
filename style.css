@@ -282,10 +282,11 @@
 @media(max-width:560px){.page-leasing .leasing-form-grid{grid-template-columns:1fr}.page-leasing .leasing-message-form{border-radius:20px}.page-leasing .leasing-message-copy h2{font-size:2rem}}
 
 .home-refresh .home-wish{background:linear-gradient(125deg,#f1d4ac,#fff0d8 55%,#fffbf2);color:#43291d;scroll-margin-top:1rem}
-.home-wish-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
-.home-wish-copy h2{margin:0 0 1.1rem;font-family:inherit;font-size:clamp(2rem,4.2vw,4.2rem);font-weight:800;line-height:1.2;letter-spacing:-.04em}
-.home-wish-copy>p:not(.kicker){max-width:27rem;margin:0;color:#614733;font-size:1.05rem}
-.home-wish-note{display:inline-block;margin-top:1.7rem;padding:.45rem .8rem;border:1px solid #c99968;border-radius:999px;color:#70442a;font-size:.8rem;font-weight:700}
+.wish-wall-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:clamp(24px,3vw,38px)}
+.wish-wall-head h2{margin:0 0 .6rem;font-family:inherit;font-size:clamp(2.1rem,4vw,3.9rem);font-weight:800;letter-spacing:-.04em}
+.wish-wall-head p:not(.kicker){max-width:42rem;margin:0;color:#654936;font-size:1.05rem}
+.wish-wall-stamp{display:grid;place-items:center;flex:none;width:92px;height:92px;border:2px solid #a36b44;border-radius:50%;color:#8c5032;font-family:var(--serif);font-size:1rem;font-weight:700;line-height:1.25;text-align:center;transform:rotate(12deg)}
+.wish-wall-board{padding:clamp(22px,3vw,42px);border:8px solid #9c693f;border-radius:22px;background:radial-gradient(#995f3655 1px,transparent 1px) 0 0/13px 13px,#c39260;box-shadow:inset 0 4px 15px #70411e40,0 20px 35px #71401d22}
 .home-wish-form{display:grid;gap:1rem;padding:clamp(22px,3vw,40px);border:1px solid #e3c59f;border-radius:28px;background:#fffdf8;box-shadow:0 18px 40px #713e2318}
 .wish-field{display:grid;gap:.5rem}
 .wish-field label{font-size:.93rem;font-weight:700}
@@ -298,22 +299,33 @@
 .wish-submit{justify-self:start;border:0;border-radius:999px;background:#603924;color:#fff9ee;font-weight:750}
 .wish-submit:disabled{cursor:not-allowed;opacity:.65}
 .wish-status{margin:0;color:#725743;font-size:.83rem}
-.home-wish-community{grid-column:1/-1;margin-top:clamp(10px,2vw,26px);padding-top:clamp(22px,3vw,38px);border-top:1px solid #d7ae80}
-.home-wish-community h3{margin:0 0 .4rem;font-size:clamp(1.35rem,2.4vw,1.9rem)}
-.home-wish-community>p{margin:0 0 1.2rem;color:#674b38;font-size:.9rem}
-.wish-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
-.wish-card{display:flex;flex-direction:column;gap:.4rem;min-width:0;padding:1.2rem;border:1px solid #e3c59f;border-radius:18px;background:#fffaf0}
+.wish-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,38px);list-style:none;padding:0;margin:0}
+.wish-card{position:relative;display:flex;flex-direction:column;gap:.55rem;min-width:0;min-height:225px;padding:clamp(22px,3vw,36px);border:1px solid #d6b877;border-radius:3px;background:#fff7d9;color:#4c2d1f;box-shadow:4px 9px 17px #4a2a1640;transform:rotate(-1deg)}
+.wish-card:nth-child(even){border-color:#e0b7a0;background:#fff1e7;transform:rotate(1deg)}
+.wish-card::before{content:"";position:absolute;top:10px;left:50%;width:13px;height:13px;border:2px solid #fff8ed;border-radius:50%;background:#a55239;box-shadow:1px 2px 3px #4a2a1655;transform:translateX(-50%)}
+.wish-card-sample{align-self:flex-start;padding:.2rem .55rem;border:1px solid #a97455;border-radius:999px;color:#764b37;font-size:.72rem;font-weight:750}
 .wish-card-category{color:#8c5c37;font-size:.76rem;font-weight:750;letter-spacing:.06em}
-.wish-card h4{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
-.wish-card p{margin:0;color:#674c3a;font-size:.88rem;overflow-wrap:anywhere}
+.wish-card h3{margin:0;font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.4;overflow-wrap:anywhere}
+.wish-card p{margin:0;color:#674c3a;font-size:.94rem;overflow-wrap:anywhere}
 .wish-like{align-self:flex-start;margin-top:auto;padding:.35rem .8rem;border:1px solid #b88963;border-radius:999px;background:#fffdf8;color:#674128;font-size:.83rem;font-weight:700}
 .wish-like:hover:not(:disabled){background:#f7e1c3}
 .wish-like:disabled{cursor:wait;opacity:.6}
-.wish-list-status{margin-top:1rem;color:#735543;font-size:.86rem}
+.wish-list-status{margin:1.4rem 0 0;color:#fff8eb;font-size:.86rem}
+.wish-wall-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin-top:clamp(22px,3vw,36px)}
+.wish-wall-link{border-radius:999px;background:#603924;color:#fff9ee;font-weight:750}
+.wish-wall-actions p{margin:0;color:#674b38;font-size:.9rem}
+.page-wish{--page-wash:#f8deb7;--page-pop:#f2c39a}
+.page-wish .page-top{padding-block:clamp(50px,7vw,96px)}
+.page-wish .page-top .under{display:inline-block;margin-top:1.3rem;color:#683c29}
+.page-wish .wish-entry-section{background:linear-gradient(145deg,#fff8eb,#f7e4c9)}
+.wish-entry-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,70px);align-items:start}
+.wish-entry-intro h2{margin:0 0 1rem;font-size:clamp(1.7rem,3vw,2.6rem)}
+.wish-entry-intro>p:not(.kicker){max-width:25rem;margin:0;color:#674b38}
 .page-contact .contact-wish-invite{margin-top:1.4rem;padding:1.1rem 1.3rem;border:1px solid #9c6d4a;border-radius:18px;background:#754b35;color:#fff1dc}
 .page-contact .contact-wish-invite a{color:#fff7e9;font-weight:750}
-@media(max-width:820px){.home-wish-layout{grid-template-columns:1fr}.home-wish-copy h2 br{display:none}.wish-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.home-wish-form{border-radius:20px}.wish-list{grid-template-columns:1fr}.page-contact .contact-wish-invite{padding:1rem}}
+@media(max-width:820px){.wish-entry-layout{grid-template-columns:1fr}}
+@media(max-width:620px){.wish-list{grid-template-columns:1fr}.wish-card,.wish-card:nth-child(even){transform:none}.wish-wall-stamp{width:68px;height:68px;font-size:.8rem}.wish-wall-board{padding:20px;border-width:6px}}
+@media(max-width:560px){.home-wish-form{border-radius:20px}.page-contact .contact-wish-invite{padding:1rem}}
 
 /* Two adjacent homepage features, matching headers and independent links. */
 .home-refresh .home-showcase{background:#fffbf2;padding-bottom:clamp(22px,3vw,40px)}

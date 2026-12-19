@@ -71,6 +71,7 @@
 
   const wishList = document.querySelector('.wish-list');
   const wishListStatus = document.querySelector('.wish-list-status');
+  const sampleWishCards = wishList ? [...wishList.children].map(card => card.cloneNode(true)) : [];
   const categories = {
     fashion: '服饰与零售', food: '餐饮与饮品', family: '亲子与娱乐',
     service: '生活服务', other: '其他'
@@ -85,7 +86,7 @@
     category.textContent = categories[wish.category] || '品牌心愿';
     item.append(category);
 
-    const heading = document.createElement('h4');
+    const heading = document.createElement('h3');
     heading.textContent = wish.brand;
     item.append(heading);
 
@@ -137,11 +138,16 @@
       const approved = result.wishes.filter(wish =>
         wish && wish.status === 'approved' && wish.id != null && typeof wish.brand === 'string'
       ).slice(0, 6);
-      wishList.replaceChildren(...approved.map(renderWish));
-      wishListStatus.textContent = approved.length ? '' : '还没有公开的品牌心愿，欢迎先写下你的期待。';
+      if (approved.length) {
+        wishList.replaceChildren(...approved.map(renderWish));
+        wishListStatus.textContent = '';
+      } else {
+        wishList.replaceChildren(...sampleWishCards.map(card => card.cloneNode(true)));
+        wishListStatus.textContent = '以上为展示示例，真实心愿会在审核通过后出现在这里。';
+      }
     } catch {
-      wishList.replaceChildren();
-      wishListStatus.textContent = '公开心愿展示正在准备中。';
+      wishList.replaceChildren(...sampleWishCards.map(card => card.cloneNode(true)));
+      wishListStatus.textContent = '以上为展示示例，公开心愿服务接入后会显示真实内容。';
     }
   }
 
