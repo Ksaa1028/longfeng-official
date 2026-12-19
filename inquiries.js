@@ -1,7 +1,7 @@
 (() => {
   const formMessages = {
-    leasing: '提交未成功，招商留言服务尚未接通。请拨打招商热线 15714707658。',
-    wish: '提交未成功，许愿池服务尚未接通。请稍后再试。'
+    leasing: '提交未成功，请拨打招商热线 15714707658。',
+    wish: '提交未成功，请稍后再试。'
   };
 
   async function sendJson(url, value) {
@@ -71,7 +71,6 @@
 
   const wishList = document.querySelector('.wish-list');
   const wishListStatus = document.querySelector('.wish-list-status');
-  const sampleWishCards = wishList ? [...wishList.children].map(card => card.cloneNode(true)) : [];
   const categories = {
     fashion: '服饰与零售', food: '餐饮与饮品', family: '亲子与娱乐',
     service: '生活服务', other: '其他'
@@ -105,6 +104,7 @@
     likeButton.disabled = Boolean(wish.liked);
     likeButton.addEventListener('click', async () => {
       likeButton.disabled = true;
+      likeButton.setAttribute('aria-busy', 'true');
       try {
         const result = await sendJson(`/api/brand-wishes/${encodeURIComponent(String(wish.id))}/like`, {});
         const updatedLikes = Number.isFinite(Number(result.likes)) ? Number(result.likes) : likes + 1;
@@ -119,16 +119,22 @@
           likeButton.disabled = false;
           wishListStatus.textContent = '点赞未成功，请稍后再试。';
         }
+      } finally {
+        likeButton.removeAttribute('aria-busy');
       }
     });
     item.append(likeButton);
     return item;
   }
 
+  let loading = false;
   async function loadWishes() {
-    if (!wishList) return;
+    if (!wishList || loading || document.hidden) return;
+    loading = true;
     try {
       const response = await fetch('/api/brand-wishes?limit=6', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(12000),
         credentials: 'same-origin',
         headers: { 'Accept': 'application/json' }
       });
@@ -138,16 +144,13 @@
       const approved = result.wishes.filter(wish =>
         wish && wish.status === 'approved' && wish.id != null && typeof wish.brand === 'string'
       ).slice(0, 6);
-      if (approved.length) {
-        wishList.replaceChildren(...approved.map(renderWish));
-        wishListStatus.textContent = '';
-      } else {
-        wishList.replaceChildren(...sampleWishCards.map(card => card.cloneNode(true)));
-        wishListStatus.textContent = '以上为展示示例，真实心愿会在审核通过后出现在这里。';
-      }
+      wishList.replaceChildren(...approved.map(renderWish));
+      wishListStatus.textContent = approved.length ? '' : '暂无公开心愿，欢迎写下你的期待。';
     } catch {
-      wishList.replaceChildren(...sampleWishCards.map(card => card.cloneNode(true)));
-      wishListStatus.textContent = '以上为展示示例，公开心愿服务接入后会显示真实内容。';
+      wishList.replaceChildren();
+      wishListStatus.textContent = '暂时无法读取心愿，请稍后再试。';
+    } finally {
+      loading = false;
     }
   }
 
@@ -155,6 +158,11 @@
     '招商留言已提交，我们会根据您留下的联系方式沟通。');
   bindForm('.home-wish-form', '/api/brand-wishes', 'wish',
     '心愿已提交，审核通过后将在这里展示。', loadWishes);
-  enableAvailableForms();
-  loadWishes();
+  if (wishList) {
+    loadWishes();
+    setInterval(loadWishes, 30000);
+    document.addEventListener('visibilitychange', loadWishes);
+  } else {
+    enableAvailableForms();
+  }
 })();

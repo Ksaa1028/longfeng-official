@@ -309,7 +309,8 @@
 .wish-card p{margin:0;color:#674c3a;font-size:.94rem;overflow-wrap:anywhere}
 .wish-like{align-self:flex-start;margin-top:auto;padding:.35rem .8rem;border:1px solid #b88963;border-radius:999px;background:#fffdf8;color:#674128;font-size:.83rem;font-weight:700}
 .wish-like:hover:not(:disabled){background:#f7e1c3}
-.wish-like:disabled{cursor:wait;opacity:.6}
+.wish-like:disabled{cursor:default;opacity:.6}
+.wish-like[aria-busy="true"]{cursor:wait}
 .wish-list-status{margin:1.4rem 0 0;color:#fff8eb;font-size:.86rem}
 .wish-wall-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem;margin-top:clamp(22px,3vw,36px)}
 .wish-wall-link{border-radius:999px;background:#603924;color:#fff9ee;font-weight:750}
