@@ -1,0 +1,17 @@
+[Unit]
+Description=Longfeng website feedback API
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/longfeng-feedback
+EnvironmentFile=/etc/longfeng-feedback.env
+ExecStart=/opt/longfeng-feedback/venv/bin/gunicorn --bind 127.0.0.1:18088 --workers 1 --threads 4 --timeout 40 feedback:application
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
