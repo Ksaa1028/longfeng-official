@@ -256,6 +256,65 @@
 .page-leasing .leasing-manual .btn.plain{color:#563626;border-color:#aa7e55}
 @media(max-width:800px){.page-leasing .leasing-layout{grid-template-columns:minmax(0,1fr)}}
 
+.page-leasing .leasing-message-section{background:linear-gradient(145deg,#f8e4c5,#fff8eb 68%);scroll-margin-top:1.5rem}
+.page-leasing .leasing-message-layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,76px);align-items:start}
+.page-leasing .leasing-message-copy{padding-top:clamp(0px,2vw,28px)}
+.page-leasing .leasing-message-copy h2{margin:0 0 1rem;font-size:clamp(2rem,3.7vw,3.4rem);color:#4a2a1d}
+.page-leasing .leasing-message-copy>p:not(.kicker){max-width:28rem;margin:0;color:#674b39;font-size:1.05rem}
+.page-leasing .leasing-message-call{display:grid;gap:.35rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid #d8b995;color:#6b4b35}
+.page-leasing .leasing-message-call span{font-size:.9rem}
+.page-leasing .leasing-message-call a{width:fit-content;color:#643421;font-weight:750;text-decoration:underline;text-underline-offset:.24em}
+.page-leasing .leasing-message-form{padding:clamp(22px,3.2vw,42px);border:1px solid #e5caa9;border-radius:28px;background:#fffdf8;box-shadow:0 18px 42px #75442816}
+.page-leasing .leasing-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.page-leasing .leasing-field{display:grid;gap:.5rem;min-width:0}
+.page-leasing .leasing-field-wide{grid-column:1/-1}
+.page-leasing .leasing-field label{color:#4a2d20;font-size:.93rem;font-weight:700}
+.page-leasing .leasing-field label span{color:#a74626}
+.page-leasing .leasing-field :is(input,select,textarea){display:block;width:100%;min-height:3.15rem;padding:.72rem .9rem;border:1px solid #d9c6ae;border-radius:12px;background:#fff;color:#422b20;font:inherit;line-height:1.5}
+.page-leasing .leasing-field textarea{min-height:8rem;resize:vertical}
+.page-leasing .leasing-field :is(input,select,textarea)::placeholder{color:#8c8177}
+.page-leasing .leasing-field :is(input,select,textarea):focus-visible{outline:2px solid #ad6737;outline-offset:2px;border-color:#ad6737}
+.page-leasing .leasing-form-privacy{margin:1rem 0 1.1rem;color:#735c49;font-size:.82rem}
+.page-leasing .leasing-submit{border:0;background:#603924;color:#fff9ee;font-weight:750}
+.page-leasing .leasing-submit:disabled{cursor:not-allowed;opacity:.55}
+.page-leasing .leasing-form-status{margin:.7rem 0 0;color:#725743;font-size:.83rem}
+@media(max-width:820px){.page-leasing .leasing-message-layout{grid-template-columns:1fr}.page-leasing .leasing-message-call{margin-top:1.2rem}}
+@media(max-width:560px){.page-leasing .leasing-form-grid{grid-template-columns:1fr}.page-leasing .leasing-message-form{border-radius:20px}.page-leasing .leasing-message-copy h2{font-size:2rem}}
+
+.home-refresh .home-wish{background:linear-gradient(125deg,#f1d4ac,#fff0d8 55%,#fffbf2);color:#43291d;scroll-margin-top:1rem}
+.home-wish-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:center}
+.home-wish-copy h2{margin:0 0 1.1rem;font-family:inherit;font-size:clamp(2rem,4.2vw,4.2rem);font-weight:800;line-height:1.2;letter-spacing:-.04em}
+.home-wish-copy>p:not(.kicker){max-width:27rem;margin:0;color:#614733;font-size:1.05rem}
+.home-wish-note{display:inline-block;margin-top:1.7rem;padding:.45rem .8rem;border:1px solid #c99968;border-radius:999px;color:#70442a;font-size:.8rem;font-weight:700}
+.home-wish-form{display:grid;gap:1rem;padding:clamp(22px,3vw,40px);border:1px solid #e3c59f;border-radius:28px;background:#fffdf8;box-shadow:0 18px 40px #713e2318}
+.wish-field{display:grid;gap:.5rem}
+.wish-field label{font-size:.93rem;font-weight:700}
+.wish-field label span{color:#a74626}
+.wish-field :is(input,select,textarea){display:block;width:100%;min-height:3.1rem;padding:.7rem .9rem;border:1px solid #d8c5ad;border-radius:12px;background:#fff;color:#432d20;font:inherit;line-height:1.5}
+.wish-field textarea{min-height:7rem;resize:vertical}
+.wish-field :is(input,select,textarea)::placeholder{color:#8c8177}
+.wish-field :is(input,select,textarea):focus-visible{outline:2px solid #ad6737;outline-offset:2px;border-color:#ad6737}
+.wish-privacy{margin:0;color:#725d4b;font-size:.82rem}
+.wish-submit{justify-self:start;border:0;border-radius:999px;background:#603924;color:#fff9ee;font-weight:750}
+.wish-submit:disabled{cursor:not-allowed;opacity:.65}
+.wish-status{margin:0;color:#725743;font-size:.83rem}
+.home-wish-community{grid-column:1/-1;margin-top:clamp(10px,2vw,26px);padding-top:clamp(22px,3vw,38px);border-top:1px solid #d7ae80}
+.home-wish-community h3{margin:0 0 .4rem;font-size:clamp(1.35rem,2.4vw,1.9rem)}
+.home-wish-community>p{margin:0 0 1.2rem;color:#674b38;font-size:.9rem}
+.wish-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:0}
+.wish-card{display:flex;flex-direction:column;gap:.4rem;min-width:0;padding:1.2rem;border:1px solid #e3c59f;border-radius:18px;background:#fffaf0}
+.wish-card-category{color:#8c5c37;font-size:.76rem;font-weight:750;letter-spacing:.06em}
+.wish-card h4{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+.wish-card p{margin:0;color:#674c3a;font-size:.88rem;overflow-wrap:anywhere}
+.wish-like{align-self:flex-start;margin-top:auto;padding:.35rem .8rem;border:1px solid #b88963;border-radius:999px;background:#fffdf8;color:#674128;font-size:.83rem;font-weight:700}
+.wish-like:hover:not(:disabled){background:#f7e1c3}
+.wish-like:disabled{cursor:wait;opacity:.6}
+.wish-list-status{margin-top:1rem;color:#735543;font-size:.86rem}
+.page-contact .contact-wish-invite{margin-top:1.4rem;padding:1.1rem 1.3rem;border:1px solid #9c6d4a;border-radius:18px;background:#754b35;color:#fff1dc}
+.page-contact .contact-wish-invite a{color:#fff7e9;font-weight:750}
+@media(max-width:820px){.home-wish-layout{grid-template-columns:1fr}.home-wish-copy h2 br{display:none}.wish-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.home-wish-form{border-radius:20px}.wish-list{grid-template-columns:1fr}.page-contact .contact-wish-invite{padding:1rem}}
+
 /* Two adjacent homepage features, matching headers and independent links. */
 .home-refresh .home-showcase{background:#fffbf2;padding-bottom:clamp(22px,3vw,40px)}
 .home-refresh .home-showcase + .home-mix{padding-top:clamp(24px,3.6vw,44px)}
