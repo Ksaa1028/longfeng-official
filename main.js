@@ -18,3 +18,4 @@
     top.addEventListener('click',()=>{window.scrollTo(0,0);document.querySelector('.brand')?.focus({preventScroll:true})});
   }
 })();
+document.head.append(Object.assign(document.createElement('script'), {src:'concierge.js'}));

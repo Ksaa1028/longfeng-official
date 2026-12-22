@@ -91,12 +91,26 @@ class Site(SimpleHTTPRequestHandler):
             return self.reply(404)
         return super().send_head()
 
+    def stream(self, chunks):
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/x-ndjson; charset=utf-8')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        try:
+            for chunk in chunks:
+                self.wfile.write(chunk)
+                self.wfile.flush()
+        except ConnectionError:
+            pass
+        finally:
+            chunks.close()
+
     def do_POST(self):
         path = urlsplit(self.path).path
         like = re.fullmatch(r'/api/brand-wishes/(rec[a-zA-Z0-9]+)/like', path)
         if self.headers.get('Host') != HOST or self.headers.get('Origin', 'http://' + HOST) != 'http://' + HOST:
             return self.reply(403)
-        if not like and path not in ('/api/brand-wishes', '/api/leasing-inquiries'):
+        if not like and path not in ('/api/brand-wishes', '/api/leasing-inquiries', '/api/chat'):
             return self.reply(404)
         try:
             size = int(self.headers.get('Content-Length', '0'))
@@ -105,6 +119,9 @@ class Site(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 return self.reply(400)
+            if path == '/api/chat':
+                from concierge import chat
+                return chat(data, self.reply, self.stream)
             if not like:
                 leasing = path.endswith('leasing-inquiries')
                 table = LEASE if leasing else WISH
@@ -134,4 +151,11 @@ class Site(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
+    import os
+    settings = Path.home() / 'longfeng-chat.env'
+    if settings.is_file():
+        for line in settings.read_text(encoding='utf-8-sig').splitlines():
+            key, _, value = line.partition('=')
+            if key in ('BAILIAN_APP_ID', 'DASHSCOPE_API_KEY'):
+                os.environ.setdefault(key, value.strip())
     ThreadingHTTPServer(('127.0.0.1', 8088), Site).serve_forever()

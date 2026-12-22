@@ -8,6 +8,7 @@ import time
 from http import HTTPStatus
 from urllib.request import Request, urlopen
 
+from concierge import chat
 from feedback_fields import CATEGORIES, submission
 
 APP_ID = os.environ['FEISHU_APP_ID']
@@ -106,13 +107,19 @@ def application(env, start_response):
         start_response(f'{status} {HTTPStatus(status).phrase}', headers)
         return [body]
 
+    def stream(chunks):
+        start_response('200 OK', [('Content-Type', 'application/x-ndjson; charset=utf-8'),
+                                  ('Cache-Control', 'no-store, no-transform'),
+                                  ('X-Accel-Buffering', 'no')])
+        return chunks
+
     path, method = env['PATH_INFO'], env['REQUEST_METHOD']
     cookies = env.get('HTTP_COOKIE', '').split('; ')
     if method == 'GET' and path == '/api/feedback-status':
         return reply(200, wishes=ready(WISH), leasing=ready(LEASE))
     like = re.fullmatch(r'/api/brand-wishes/(rec[a-zA-Z0-9]{1,64})/like', path)
     leasing = path == '/api/leasing-inquiries'
-    if not like and not leasing and path != '/api/brand-wishes':
+    if not like and not leasing and path not in ('/api/brand-wishes', '/api/chat'):
         return reply(404)
     try:
         if method == 'GET' and path == '/api/brand-wishes':
@@ -129,6 +136,8 @@ def application(env, start_response):
             data = json.loads(env['wsgi.input'].read(size))
             if not isinstance(data, dict):
                 return reply(400)
+            if path == '/api/chat':
+                return chat(data, reply, stream)
             if not like:
                 fields = submission(data, leasing)
         except (ValueError, RecursionError):

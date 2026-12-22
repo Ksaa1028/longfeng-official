@@ -548,3 +548,26 @@
 .footer>.shell>span:last-child{justify-self:end}
 .footer-filing{margin:0;text-align:center;font-size:14px}
 @media(max-width:710px){.footer>.shell{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.footer>.shell>span:last-child{justify-self:center}}
+#lf-help{position:fixed;z-index:45;right:16px;bottom:80px;color:#422c25;font:14px/1.6 "Microsoft YaHei",sans-serif;text-align:left}
+#lf-help [hidden]{display:none}
+#lf-help button{cursor:pointer;font:inherit;color:inherit;padding:0;border:0;background:none}
+#lf-help button:disabled{opacity:.55;cursor:default}
+#lf-help .lf-open{display:block;position:relative;width:62px;height:62px;border:3px solid white;border-radius:50%;background:#fff url(assets/qiqi-winter-play.webp) 42.7% 21%/390% auto;box-shadow:0 4px 18px #40221840}
+#lf-help .lf-open span{position:absolute;bottom:-10px;left:0;right:0;border-radius:16px;color:white;background:#903c29;font-size:12px;line-height:21px}
+#lf-panel{position:fixed;right:16px;bottom:16px;width:min(376px,100vw - 32px);height:min(590px,100dvh - 32px);display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#fffaf3;box-shadow:0 10px 60px #321a1240;border:1px solid #eaded1}
+#lf-help .lf-cover{position:relative;padding:20px 16px;height:clamp(88px,20dvh,132px);flex:none;background:linear-gradient(90deg,#fff9ef 0%,#fff9efea 19%,transparent 43%),url(assets/qiqi-winter-play.webp) center 32%/cover}
+#lf-help .lf-cover strong{display:block;font-size:21px}
+#lf-help .lf-cover small{font-size:11px}
+#lf-help .lf-cover button{position:absolute;top:10px;right:10px;background:#fffe;border-radius:50%;width:32px;line-height:32px;font-size:22px}
+.lf-log{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px}
+.lf-log>div{padding:10px 13px;border-radius:14px;width:fit-content;max-width:90%;margin-bottom:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.lf-answer{background:white;border:1px solid #efe3d6}
+.lf-mine{margin-left:auto;background:#883e2e;color:white}
+#lf-help .lf-answer a{display:block;width:fit-content;color:#983c25;font-weight:bold;margin-top:6px;text-decoration:underline}
+.lf-quick{display:flex;gap:5px;flex-wrap:wrap;padding:0 12px 10px}
+#lf-help .lf-quick button{border:1px solid #dfc7b4;border-radius:18px;padding:4px 9px;font-size:13px}
+#lf-help .lf-quick button:hover{background:#f3e5d6}
+#lf-help form{display:flex;gap:8px;padding:6px;margin:0 12px;background:white;border:1px solid #dfc7b4;border-radius:14px}
+#lf-help input{width:0;flex:1;border:0;padding:6px;font-size:16px;background:white;color:#422c25}
+#lf-help form button{background:#883e2e;color:white;border-radius:10px;padding:6px 16px}
+#lf-panel>small{font-size:11px;text-align:center;color:#795f51;padding:7px 0}
