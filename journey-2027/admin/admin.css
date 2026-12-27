@@ -1,0 +1,22 @@
+*{box-sizing:border-box}[hidden],.it .ops{display:none!important}body{background:#f2f6fc;color:#152e4e;margin:0;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#102e5b;color:white;display:flex;align-items:center;justify-content:space-between;padding:20px max(5%,calc((100% - 1140px)/2))}
+header span,.brand{letter-spacing:.12em;font-size:13px}header b{display:block;font-size:21px}#session{color:white}
+main{width:min(90%,1140px);margin:30px auto 65px}
+#login,section,.kpis>div,.breakdown{background:white;border-radius:15px;padding:22px 25px;margin:18px 0;border:1px solid #dce6f3}
+#login{max-width:435px;padding:36px;margin:9vh auto 0;border-top:4px solid #254b86;box-shadow:0 18px 70px #1842710d}
+#login h1{margin-top:14px}#login label{display:block;margin-top:22px}#login input,#login button{display:block;width:100%;margin-top:9px;padding:13px}
+button,input{font:inherit;color:inherit;background:white;border:1px solid #c7d6ed;border-radius:9px;padding:8px 13px;min-width:0}
+button{color:#18427f;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:auto}
+.solid,button[aria-pressed=true]{background:#16478c;color:#fff;border-color:#16478c}
+button:enabled:hover{box-shadow:0 0 0 3px #6493d53d}
+h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:18px;margin-right:auto}p,small{color:#586e88;font-size:14px}p{margin-top:9px}
+#message{margin:14px 0;text-align:center;color:#9d4425}#message:empty{display:none}
+.bar,.title,.breakdown,.pager,.tabs,#filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.bar{margin-bottom:14px}.title{justify-content:space-between}.breakdown{gap:24px;padding:15px 25px}small{margin-left:auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:22px 0 12px}.it .kpis{grid-template-columns:repeat(3,1fr)}
+.kpis>div{margin:0;padding:20px 24px;color:#4e6884}.kpis b{display:block;font-size:35px;color:#102f59;font-variant-numeric:tabular-nums}
+.kpis>div:nth-child(3){background:linear-gradient(120deg,#153666,#275aa1);color:#deebff}.kpis>div:nth-child(3) b{color:white}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin-top:19px;text-align:left;min-width:680px}
+th,td{padding:12px 13px;border-bottom:1px solid #e2eaf3;overflow-wrap:anywhere;max-width:490px}th{background:#f0f5fb;font-weight:600}
+td.flag{color:#a04500;background:#fff5e7;font-weight:bold}.pager{justify-content:flex-end;margin-top:17px;font-size:14px}
+@media(max-width:790px){.kpis,.it .kpis{grid-template-columns:repeat(2,1fr);gap:9px}.kpis>div,section,.breakdown{padding:14px}.breakdown{gap:10px}small{margin-left:0}#login{padding:20px}header{gap:6px}header p{display:grid}#filter{margin:8px 0}#filter input{max-width:150px}.bar h2{width:100%}}
