@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>灵魂之旅 | 活动管理</title><link rel="stylesheet" href="admin.css"><script src="admin.js" defer></script></head>
+<body><header><div><span>龙凤新天地　/　我城会客厅</span><b>2027 灵魂之旅</b></div>
+<p id="session" hidden><span id="identity"></span>　<button id="logout">退出</button></p></header>
+<main>
+<form id="login" hidden><div class="brand">2027　 /　与城共燃</div>
+<h1>活动管理登录</h1><p>请使用公司分配的运营或 IT 访问口令。</p>
+<label for="key">访问口令</label>
+<input id="key" type="password" autocomplete="current-password" required>
+<button class="solid">登录</button></form>
+<p id="message" role="alert"></p>
+<div id="panel" hidden>
+<div class="title"><div><h1>心愿与报名</h1><p id="asof"></p></div>
+<form id="filter">
+<label>提交日期 <input id="start" type="date" aria-label="起始日期"></label>
+<label>至 <input id="end" type="date" aria-label="结束日期"></label>
+<button class="solid">查询</button><button type="button" id="reset">全部日期</button></form></div>
+<div class="kpis">
+<div class="ops"><span>匿名心愿 · 条</span><b id="wishes"></b></div>
+<div><span>报名提交 · 笔</span><b id="total"></b></div>
+<div><span>去重手机号 · 个</span><b id="unique"></b></div>
+<div><span>重复提交 · 笔</span><b id="extra"></b></div>
+</div>
+<div class="breakdown"><strong>自报会员情况</strong><span id="members"></span><small>按报名提交笔数统计</small></div>
+<section><div class="bar"><h2>导出 Excel</h2>
+<button data-export="wishes" class="ops">心愿明细</button>
+<button data-export="registrations" class="ops">报名明细</button>
+<button data-export="it" class="solid">IT 会员核验表 ↓</button></div>
+<p class="ops">心愿与报名独立记录。报名明细含姓名和完整手机号，仅供活动联络与统计。</p>
+<p>IT 表仅含报名编号、手机号、自报会员和同号笔数。请核对内部会员系统并填写核验结果，回传时只保留编号和结果。</p></section>
+<section class="ops"><div class="tabs"><button data-tab="registrations">报名记录</button><button data-tab="wishes">匿名心愿</button></div>
+<div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+<div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></section>
+<p>所有时间均为北京时间。重复提交数为报名提交数减去去重手机号数。同一手机号可对应多笔报名，需人工确认。</p>
+</div></main></body></html>
