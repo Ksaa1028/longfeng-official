@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05266a">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="2027年1月30日，龙凤新天地邀您共赴「灵魂之旅」。08:30从龙凤新天地东门出发，前往呼伦贝尔大草原·莫尔格勒河景区登山祈愿，12:30从景区返程。晚间篝火晚会无需报名。">
+  <title>2027 灵魂之旅 · 与城共燃 | 龙凤新天地</title>
+  <link rel="stylesheet" href="event.css">
+  <script src="event.js" defer></script>
+</head>
+<body>
+<main id="reading">
+  <header class="vista">
+    <div class="sky">
+      <img class="brand" width="660" height="243" src="brand.webp" alt="龙凤新天地 · 我城会客厅">
+      <h1><img width="1380" height="1070" fetchpriority="high" src="title.webp" alt="2027 灵魂之旅 · 与城共燃"></h1>
+    </div>
+  </header>
+  <div class="occasion">
+    <div class="when"><time datetime="2027-01-30">2027年1月30日</time><span>周六 · 农历腊月廿三</span></div>
+    <p>登山祈愿<i></i>雪原体验<i></i>篝火晚会</p>
+  </div>
+  <article class="reading" aria-labelledby="intro-title">
+    <section class="story">
+      <h2 id="intro-title">关于灵魂之旅</h2>
+      <p>十余年来，龙凤新天地与这座城有一个冬日的约定。今年，邀您走进莫尔格勒河畔的雪原，踏雪登山，共同祈愿。</p>
+      <p>把这些年许过的心愿连起来，便能读懂一路走来的自己。那些悄然改变的，记录着成长；那些始终未变的，藏着内心最深的牵挂。</p>
+      <p>当你我的心愿汇在一起，我们也读懂了这座城。</p>
+    </section>
+    <section class="itinerary" aria-labelledby="plan-title">
+      <h2 id="plan-title">赴一场冬日之约</h2>
+      <section class="stop">
+        <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 22h28M7 26h18M9 18a7 7 0 0 1 14 0M16 3v4M5 7l3 3m19-3-3 3M2 15l3 1m25-1-3 1"/></svg>
+        <div>
+          <div class="phase"><h3>上午 · 踏雪祈愿</h3><span>报名入选后参加</span></div>
+          <p class="location">呼伦贝尔大草原·莫尔格勒河景区</p>
+          <p>登山祈愿、民俗仪式、雪原打卡</p>
+          <div class="route">
+            <p><time datetime="2027-01-30T08:30:00+08:00">08:30</time>龙凤新天地东门出发</p>
+            <p><time datetime="2027-01-30T12:30:00+08:00">12:30</time>从景区返程</p>
+          </div>
+        </div>
+      </section>
+      <section class="stop">
+        <svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 24C6 24 4 15 10 9q0 4 3 5c-2-6 6-9 4-13 8 5 3 10 6 12q2-1 2-4c4 8 1 15-9 15Z"/><path d="M16 24q-6-2 0-9c1 4 6 5 0 9ZM5 30l21-4M6 26l21 4"/></svg>
+        <div>
+          <div class="phase"><h3>晚间 · 与城共燃</h3><span>无需报名</span></div>
+          <p class="location">龙凤新天地 · 篝火晚会</p>
+          <p>点火仪式后，篝火晚会正式开始。无论是否参加登山，都欢迎您和家人、朋友来相聚。</p>
+        </div>
+      </section>
+    </section>
+  </article>
+  <footer class="signoff">
+    <div class="star" aria-hidden="true"><svg viewBox="0 0 32 24"><path d="M16 0C17 10 18 11 30 12C18 13 17 14 16 24C15 14 14 13 2 12C14 11 15 10 16 0Z"/></svg></div>
+    <p>万物各有来处，亦有彼此；</p>
+    <p>你我各有前程，亦有一城。</p>
+    <p>龙凤新天地邀您共赴「2027灵魂之旅」。</p>
+  </footer>
+</main>
+<div id="scrim" hidden aria-hidden="true"></div>
+<div id="participate" role="region" aria-label="参与灵魂之旅">
+  <div class="dock" id="dock">
+    <noscript>请开启浏览器的 JavaScript 功能后再填写心愿或报名。</noscript>
+    <div id="problem" role="alert" hidden>暂时连不上活动服务。<button id="retry" type="button">重新连接</button></div>
+    <p id="notice" role="status">正在确认开放时间…</p>
+    <div id="choices" role="group" aria-label="选择参与方式">
+      <button type="button" class="choice" data-to="wish" aria-controls="panel-wish" aria-expanded="false" disabled>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 5H6q-3 0-3 3v14q0 3 3 3h14q3 0 3-3v-8M22 3a2.5 2.5 0 0 1 3.5 3.5L14 18l-5 1.5L10.5 14Z M20 5l3.5 3.5"/></svg>
+        <span><strong>写心愿</strong><small id="wish-note">匿名填写，无需到场</small></span>
+      </button>
+      <button type="button" class="choice" data-to="join" aria-controls="panel-join" aria-expanded="false" disabled>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="m1 23 7-12 4 6M8 23 18 6l9 17H1M14 13l3 2 2-2 3 2"/><circle cx="6" cy="5.5" r="2.4"/></svg>
+        <span><strong>报名同行</strong><small id="join-note">非会员也可报名</small></span>
+      </button>
+    </div>
+  </div>
+  <div id="sheet" hidden>
+    <header class="sheet-top">
+      <div class="switches" role="group" aria-label="切换参与方式">
+        <button type="button" class="switch" id="wish-head" data-switch="wish" aria-controls="panel-wish" aria-pressed="false">写心愿</button>
+        <button type="button" class="switch" id="join-head" data-switch="join" aria-controls="panel-join" aria-pressed="false">报名同行</button>
+      </div>
+      <button type="button" id="close" aria-label="收起表单，继续阅读"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </header>
+    <section id="panel-wish" data-kind="wish" class="panel" tabindex="-1" aria-labelledby="wish-head" hidden>
+      <form id="wishes" novalidate method="post">
+        <div class="sheet-scroll">
+          <div class="verse">
+            <p>有些心愿，年年不同。<br>有些心愿，年年相同。</p>
+          </div>
+          <label class="prompt" for="words">此刻，您想为自己、为所爱之人，或为这座城许下怎样的心愿？</label>
+          <div class="paper">
+            <textarea id="words" name="wish" rows="4" maxlength="100" required aria-label="心愿内容，最多100字" aria-describedby="words-error privacy" placeholder="写下此刻的心愿……"></textarea>
+            <output id="counter" for="words">0 / 100</output>
+          </div>
+          <p class="feedback" id="words-error" role="alert"></p>
+          <p class="privacy" id="privacy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="8.5" width="13" height="10" rx="2"/><path d="M6 8V6a4 4 0 0 1 8 0v2m-4 4v3"/></svg>匿名填写，仅活动团队可见。请勿留下联系方式。</p>
+          <p class="limit">心愿征集至 <time datetime="2027-01-29">1月29日</time></p>
+        </div>
+        <div class="action"><p class="error" role="alert"></p><button class="primary" type="submit" disabled>送出心愿</button></div>
+      </form>
+      <div class="success" tabindex="-1" role="status" hidden>
+        <h3>您的心愿，我们收到了。</h3>
+        <p>感谢您写下这份牵挂。1月30日晚，欢迎到龙凤新天地，和大家一起围着篝火相聚。</p>
+        <button type="button" class="next" data-other="join">我也想报名同行 →</button>
+        <button type="button" class="finish">完成</button>
+      </div>
+    </section>
+    <section id="panel-join" data-kind="join" class="panel" tabindex="-1" aria-labelledby="join-head" hidden>
+      <form id="registrations" novalidate method="post">
+        <div class="sheet-scroll">
+          <section class="trip" aria-label="登山行程">
+            <h2>1月30日<span>周六</span><b>登山祈愿</b></h2>
+            <p class="place">呼伦贝尔大草原·莫尔格勒河景区</p>
+            <div class="route">
+              <p><time datetime="2027-01-30T08:30:00+08:00">08:30</time>龙凤新天地东门出发</p>
+              <p><time datetime="2027-01-30T12:30:00+08:00">12:30</time>从景区返程</p>
+            </div>
+          </section>
+          <details class="rules">
+            <summary>报名须知<span>计划邀请30人 · 1月20日 20:00 截止</span></summary>
+            <p>面向所有人开放，会员身份不影响入选。提交报名后，请留意入选短信。</p>
+            <p>1月21日起短信通知入选者，收到短信后请在24小时内确认。晚间篝火晚会无需报名。</p>
+          </details>
+          <div class="field">
+            <label for="name">姓名</label>
+            <input name="name" id="name" required maxlength="40" autocomplete="name" aria-describedby="name-error" placeholder="请填写本人姓名">
+            <p class="feedback" id="name-error" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="phone">手机号</label>
+            <input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" required pattern="1[3-9][0-9]{9}" aria-describedby="phone-error" placeholder="用于接收入选短信">
+            <p class="feedback" id="phone-error" role="alert"></p>
+          </div>
+          <fieldset>
+            <legend>您是龙凤新天地会员吗？<small>选填，不影响入选</small></legend>
+            <div class="radios">
+              <label><input type="radio" name="member" value="是"><span>是</span></label>
+              <label><input type="radio" name="member" value="否"><span>否</span></label>
+              <label><input type="radio" name="member" value="不确定"><span>不确定</span></label>
+            </div>
+          </fieldset>
+          <div class="consent">
+            <label><input name="consent" id="consent" type="checkbox" required aria-label="我已阅读并同意活动报名及个人信息使用说明" aria-describedby="consent-error">我已阅读并同意</label><button type="button" id="reveal" aria-controls="terms" aria-expanded="false">《活动报名及个人信息使用说明》</button>
+          </div>
+          <p class="feedback" id="consent-error" role="alert"></p>
+          <p id="terms" hidden>龙凤新天地将使用您的姓名和手机号办理本次报名、通知与联络。工作人员将依据手机号核对会员情况，核对结果仅用于本次活动统计，不影响入选。报名信息与匿名心愿分开处理。</p>
+        </div>
+        <div class="action"><p class="error" role="alert"></p><button class="primary" type="submit" disabled>提交报名</button></div>
+      </form>
+      <div class="success" tabindex="-1" role="status" hidden>
+        <h3>报名已提交</h3>
+        <p>1月21日起，我们将通过短信通知入选者。收到入选短信后，请在24小时内确认。</p>
+        <p>提交报名不代表入选，无需重复填写。</p>
+        <p>无论是否入选，1月30日晚的篝火晚会都欢迎您来。</p>
+        <button type="button" class="next" data-other="wish">我也想写心愿 →</button>
+        <button type="button" class="finish">完成</button>
+      </div>
+    </section>
+  </div>
+</div>
+</body></html>

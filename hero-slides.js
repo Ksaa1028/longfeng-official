@@ -1,10 +1,13 @@
 (() => {
   const at=id=>document.getElementById(id);
-  const fallbacks=[
+  const managedSlides=[
     {src:'assets/ice-snow-news-cover.webp',title:'冰雪嘉年华',link:'news-ice-snow.html',alt:'龙凤新天地购物广场邀您共赏冰雪嘉年华'},
     {src:'assets/exterior-night.webp',title:'外立面夜景效果图',alt:'有蓝金灯光的商业建筑外立面夜景效果图'},
     {src:'assets/qiqi-winter-play.webp',title:'其其利亚冬日插画',alt:'其其利亚在雪地里和雪人玩耍'}
   ];
+  // The campaign is separate from all three CMS-managed positions.
+  const campaign={src:'journey-2027/hero.webp',title:'2027 灵魂之旅',link:'journey-2027/',alt:'2027年1月30日，灵魂之旅·与城共燃。万物各有来处，亦有彼此；你我各有前程，亦有一城。龙凤新天地邀您共赴「2027灵魂之旅」。'};
+  const fallbacks=[campaign,...managedSlides];
   const endpoint='/api/hero-slides';
   const api=async(url=endpoint,options)=>{
     const r=await fetch(url,{cache:'no-store',...options});
@@ -15,6 +18,7 @@
   };
   const hrefFor=s=>{
     if(!s)return '';
+    if(s===campaign.link)return s;
     if(/^\/?(?:index|news|news-ice-snow)\.html(?:#[\w-]+)?$/i.test(s))return s.replace(/^\//,'');
     try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u.href:'';}catch{return '';}
   };
@@ -24,6 +28,26 @@
     const dots=at('cover-slide-dots'), pause=at('cover-slide-pause');
     const cover=photo.closest('.cover-light');
     const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const call=document.querySelector('.journey-call'), registration=at('journey-register');
+    if(call&&location.protocol!=='file:'){
+      fetch('/api/journey-2027/status',{cache:'no-store',credentials:'omit'})
+        .then(r=>r.ok?r.json():null).then(data=>{
+          if(!data)return;
+          if(registration){
+            const inactive=data.stage!=='open';
+            registration.href=campaign.link+(inactive?'':'#join');
+            registration.querySelector('span').textContent=({early:'报名预告',open:'报名同行',guide:'查看活动',ended:'查看活动'})[data.stage]||'查看活动';
+          }
+          if(data.stage==='early')call.querySelector('b').textContent='查看活动';
+          if(!['guide','ended'].includes(data.stage))return;
+          const wishes=data.stage==='guide';
+          call.querySelector('span').textContent=wishes?'登山报名已截止，仍可写心愿':'心愿征集与报名已结束';
+          call.querySelector('b').textContent=wishes?'写心愿':'查看活动';
+          call.parentElement.querySelector('.journey-code').lastChild.textContent='扫码查看';
+          campaign.alt='灵魂之旅·与城共燃，点击查看活动安排';
+          if(photo.getAttribute('src')===campaign.src)photo.alt=campaign.alt;
+        }).catch(()=>{});
+    }
     let slides=fallbacks, index=0, timer, stopped=motion.matches, hovering=false;
     let buttons=[];
     function render(next,announce=false){
@@ -32,7 +56,13 @@
       const url=item.src;
       photo.dataset.target=url;
       const apply=(entry,src)=>{
-        photo.closest('.night-picture').classList.toggle('show-full-poster',src==='assets/ice-snow-news-cover.webp');
+        if(registration)registration.hidden=src!==campaign.src;
+        const compact=at('journey-compact');
+        if(compact){
+          if(src===campaign.src)compact.setAttribute('srcset','journey-2027/hero-mobile.webp');
+          else compact.removeAttribute('srcset');
+        }
+        photo.closest('.night-picture').classList.toggle('show-full-poster',src===campaign.src||src==='assets/ice-snow-news-cover.webp');
         photo.src=src;
         photo.alt=entry.alt||entry.title;
         caption.setAttribute('aria-live',announce?'polite':'off');
@@ -40,7 +70,7 @@
         const destination=hrefFor(entry.link);
         if(destination){
           link.href=destination;
-          link.setAttribute('aria-label','打开 '+entry.title);
+          link.setAttribute('aria-label',entry===campaign?'查看灵魂之旅介绍、写心愿或报名':'打开 '+entry.title);
           link.classList.add('has-link');
         }else{
           link.removeAttribute('href');
@@ -53,6 +83,7 @@
         link.removeAttribute('href');
         link.removeAttribute('aria-label');
         link.classList.remove('has-link');
+        if(registration)registration.hidden=true;
         const probe=new Image();
         probe.onload=()=>{if(photo.dataset.target===url)apply(item,url);};
         probe.onerror=()=>{if(photo.dataset.target===url)apply(original,original.src);};
@@ -91,12 +122,12 @@
     controls.hidden=false;
     render(0);schedule();
     if(location.protocol!=='file:')api().then(m=>{
-      slides=fallbacks.map((base,i)=>{
+      slides=[campaign,...managedSlides.map((base,i)=>{
         const s=m.slides?.[i];
         return s?.href==='/content/hero-slide-'+(i+1)
           ?{src:s.href+'?v='+encodeURIComponent(s.updatedAt||''),title:s.title||'首页轮播图',link:s.link}
           :base;
-      });
+      })];
       render(index);
     }).catch(()=>{});
   }
