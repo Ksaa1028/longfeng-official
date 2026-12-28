@@ -1,0 +1,18 @@
+# Keep local secrets, activity records and exports out of Git
+.env
+.env.*
+*.env
+*.db*
+*.sqlite*
+*.csv
+*.xlsx
+*.xls
+*.log
+*.bak
+*.key
+*.pem
+__pycache__/
+.venv/
+venv/
+data/
+backups/
